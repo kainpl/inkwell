@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [1.2.0] — 2026-12-23
+
 ### Added
 
 - Markdown files open in Inkwell from the system. The Windows installer, Debian package and macOS app register `.md`, `.markdown`, `.mdown` and `.mkd`. An existing choice of default app on Windows stays in place.
@@ -48,6 +50,7 @@ First public release.
 
 - Initial Electron prototype with CodeMirror live preview, document open and save, a folder sidebar, a document outline and focus mode.
 
+[1.2.0]: https://github.com/kainpl/inkwell/releases/tag/v1.2.0
 [1.1.0]: https://github.com/kainpl/inkwell/releases/tag/v1.1.0
 [1.0.0]: https://github.com/kainpl/inkwell/releases/tag/v1.0.0
 [0.1.0]: https://github.com/kainpl/inkwell/tree/a8ed99ccb8586db79262c003e7e3b6941979a604
