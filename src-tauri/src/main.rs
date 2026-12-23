@@ -6,6 +6,7 @@ use tauri::{Manager, WebviewWindowBuilder};
 use tauri_plugin_window_state::StateFlags;
 
 mod images;
+mod opened;
 mod recents;
 mod spelling;
 mod theme;
@@ -21,12 +22,14 @@ fn main() {
             .build(),
     );
     builder
+        .manage(opened::Pending::default())
         .invoke_handler(tauri::generate_handler![
             spelling::misspellings,
             spelling::suggestions,
             theme::set_shell_theme,
             recents::recent_history,
-            recents::restore_recent_access
+            recents::restore_recent_access,
+            opened::take_opened_files
         ])
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
@@ -44,6 +47,22 @@ fn main() {
             let window = window.decorations(false);
             let resources = app.path().resource_dir()?;
             let portable = cfg!(windows) && resources.join("portable").is_file();
+            // An installed copy keeps one window. Portable copies have separate profiles
+            // and must not hand their files to it. macOS does this by itself.
+            #[cfg(not(target_os = "macos"))]
+            if !portable && !cfg!(dev) {
+                app.handle()
+                    .plugin(tauri_plugin_single_instance::init(|app, args, cwd| {
+                        let args = args.into_iter().map(Into::into);
+                        opened::receive(app, opened::from_args(args, cwd.as_ref()));
+                        if let Some(window) = app.get_webview_window("main") {
+                            let _ = window.unminimize();
+                            let _ = window.set_focus();
+                        }
+                    }))?;
+            }
+            let cwd = std::env::current_dir().unwrap_or_default();
+            opened::receive(app.handle(), opened::from_args(std::env::args_os(), &cwd));
             let data = if portable {
                 resources.join("data")
             } else {
@@ -81,6 +100,13 @@ fn main() {
                 .build()?;
             Ok(())
         })
-        .run(tauri::generate_context!())
-        .expect("failed to run Inkwell");
+        .build(tauri::generate_context!())
+        .expect("failed to run Inkwell")
+        .run(|_app, _event| {
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Opened { urls } = _event {
+                let paths = urls.iter().filter_map(|url| url.to_file_path().ok());
+                opened::receive(_app, paths.collect());
+            }
+        });
 }

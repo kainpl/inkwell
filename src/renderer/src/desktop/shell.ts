@@ -1,5 +1,6 @@
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { invoke } from '@tauri-apps/api/core'
+import { listen } from '@tauri-apps/api/event'
 import { getCurrentWebview } from '@tauri-apps/api/webview'
 import { message } from '@tauri-apps/plugin-dialog'
 import { EditorView } from '@codemirror/view'
@@ -26,6 +27,7 @@ import { useConfirm } from '@renderer/store/useConfirm'
 import { updateRecents } from '@renderer/lib/recents'
 import type { DesktopActions, MenuAction } from './menu'
 import { installNativeMenu } from './nativeMenu'
+import { createOpenedFiles } from './openedFiles'
 
 function reportFileError(error: unknown): Promise<unknown> {
   return message(String(error), { title: 'Inkwell', kind: 'error' })
@@ -37,6 +39,7 @@ export async function installDesktopShell(): Promise<DesktopActions> {
   const store = useAppStore.getState()
   let zoom = 1
   let busy = false
+  const opened = createOpenedFiles(() => !busy && !useConfirm.getState().open, reportFileError)
 
   const guarded = async (callback: () => unknown, closing = false) => {
     if (busy || useConfirm.getState().open || useAppStore.getState().preferencesOpen) return
@@ -47,7 +50,10 @@ export async function installDesktopShell(): Promise<DesktopActions> {
     } catch (error) {
       await reportFileError(error)
     } finally {
-      if (!closing) busy = false
+      if (!closing) {
+        busy = false
+        void opened.resume()
+      }
     }
   }
   const edit = (run: (editor: EditorView) => unknown, documentOnly = false) => {
@@ -206,7 +212,19 @@ export async function installDesktopShell(): Promise<DesktopActions> {
       await reportFileError(error)
     } finally {
       busy = false
+      void opened.resume()
     }
   })
+
+  // Closing a tab prompts without going through `guarded`.
+  useConfirm.subscribe((next) => {
+    if (!next.open) void opened.resume()
+  })
+  await listen('files-opened', () => {
+    store.showPreferences(false)
+    void opened.receive()
+  })
+  // Files passed on the command line arrive before the listener.
+  void opened.receive()
   return actions
 }

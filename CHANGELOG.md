@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Added
+
+- Markdown files open in Inkwell from the system. The Windows installer, Debian package and macOS app register `.md`, `.markdown`, `.mdown` and `.mkd`. An existing choice of default app on Windows stays in place.
+- The Windows installer adds **Open in Inkwell** to the Explorer context menu for Markdown and `.txt` files. Windows 11 shows it under **Show more options**. Uninstalling removes it.
+- Inkwell opens files passed on the command line, including in the portable edition.
+
+### Changed
+
+- Starting an installed copy again on Windows or Linux activates the open window, and files open there as tabs. Portable copies still open separate windows.
+
 ## [1.1.0] — 2026-11-24
 
 ### Added
