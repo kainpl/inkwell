@@ -115,7 +115,7 @@ fn access(
     Ok(history)
 }
 
-fn checked_path(path: &Path, kind: Kind) -> Result<PathBuf, String> {
+pub fn checked_path(path: &Path, kind: Kind) -> Result<PathBuf, String> {
     let resolved = dunce::canonicalize(path).map_err(|e| format!("{}: {e}", path.display()))?;
     let metadata = fs::metadata(&resolved).map_err(|e| e.to_string())?;
     if !match kind {

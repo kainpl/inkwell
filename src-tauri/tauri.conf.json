@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Inkwell",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "identifier": "io.inkwell.app",
   "build": {
     "frontendDist": "../dist",
@@ -34,8 +34,22 @@
     "category": "Productivity",
     "license": "MIT",
     "shortDescription": "Markdown editor with live preview",
+    "fileAssociations": [
+      {
+        "ext": ["md", "markdown", "mdown", "mkd"],
+        "name": "Inkwell.Markdown",
+        "description": "Markdown Document",
+        "mimeType": "text/markdown",
+        "role": "Editor"
+      }
+    ],
     "macOS": {
       "minimumSystemVersion": "11.0"
+    },
+    "windows": {
+      "nsis": {
+        "installerHooks": "windows/hooks.nsh"
+      }
     },
     "icon": [
       "icons/32x32.png",
@@ -54,6 +68,13 @@
       "../node_modules/dictionary-uk/index.aff": "dictionaries/dictionary-uk/index.aff",
       "../node_modules/dictionary-uk/index.dic": "dictionaries/dictionary-uk/index.dic",
       "../node_modules/dictionary-uk/license": "dictionaries/dictionary-uk/license"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDFBM0I1NUY4MkQyNUY0RDcKUldUWDlDVXQrRlU3R3ZrTTExU3AzMFdJSjU2WXNRMkp2amdlRUhjYmo0Z2dZcHFDUkU4a3lqYUsK",
+      "endpoints": ["https://github.com/kainpl/inkwell/releases/latest/download/latest.json"],
+      "requireSignedVersion": true
     }
   }
 }

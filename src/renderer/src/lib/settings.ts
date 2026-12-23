@@ -34,6 +34,7 @@ export const defaults = {
   focusMode: false,
   typewriterMode: false,
   autoSave: false,
+  autoUpdate: true,
   lineEnding: 'LF' as 'LF' | 'CRLF',
   finalNewline: false,
   smartPunctuation: false,
@@ -56,6 +57,7 @@ export function readSettings(): Settings {
       'focusMode',
       'typewriterMode',
       'autoSave',
+      'autoUpdate',
       'finalNewline',
       'smartPunctuation',
       'spellCheck'

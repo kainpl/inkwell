@@ -11,6 +11,7 @@ import {
 } from '@renderer/lib/settings'
 import { MARKDOWN_FEATURE_LIST } from '@renderer/lib/markdownFeatures'
 import RecentSettings from './RecentSettings'
+import UpdateSettings from './UpdateSettings'
 import {
   commands,
   defaultShortcuts,
@@ -55,8 +56,16 @@ function ShortcutField({ command }: { command: Command }) {
   )
 }
 
-const tabs = ['Appearance', 'Writing', 'Markdown', 'Spelling', 'Recent items', 'Shortcuts'] as const
-export default function Preferences() {
+const tabs = [
+  'Appearance',
+  'Writing',
+  'Markdown',
+  'Spelling',
+  'Recent items',
+  'Shortcuts',
+  'Updates'
+] as const
+export default function Preferences({ onUpdate }: { onUpdate: () => void }) {
   const s = useAppStore()
   const t = useTranslate()
   const ref = useRef<HTMLDialogElement>(null)
@@ -131,6 +140,7 @@ export default function Preferences() {
     key: keyof Pick<
       Settings,
       | 'autoSave'
+      | 'autoUpdate'
       | 'finalNewline'
       | 'smartPunctuation'
       | 'focusMode'
@@ -294,6 +304,12 @@ export default function Preferences() {
               >
                 {t('Restore default shortcuts')}
               </button>
+            </>
+          )}
+          {tab === 'Updates' && (
+            <>
+              {toggle('autoUpdate', 'Check for updates automatically')}
+              <UpdateSettings onUpdate={onUpdate} />
             </>
           )}
         </section>
