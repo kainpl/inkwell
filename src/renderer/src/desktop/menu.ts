@@ -64,4 +64,5 @@ export interface DesktopActions {
   run: (id: MenuAction) => Promise<void>
   closeWindow: () => Promise<void>
   recent: (kind: RecentKind, path: string) => Promise<void>
+  update: () => Promise<void>
 }

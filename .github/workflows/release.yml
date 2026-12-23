@@ -54,7 +54,7 @@ jobs:
         include:
           - {platform: windows, os: windows-2022, args: '--bundles nsis'}
           - {platform: linux, os: ubuntu-22.04, args: '--bundles deb,appimage'}
-          - {platform: macos, os: macos-15, args: '--target universal-apple-darwin --bundles dmg'}
+          - {platform: macos, os: macos-15, args: '--target universal-apple-darwin --bundles app,dmg'}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -67,7 +67,9 @@ jobs:
         shell: bash
         env:
           APPIMAGE_EXTRACT_AND_RUN: '1'
-        run: npm run build -- ${{ matrix.args }} -- --locked
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: npm run build -- ${{ matrix.args }} --config src-tauri/tauri.release.conf.json -- --locked
       - name: Stage downloads
         run: python scripts/stage-release.py ${{ matrix.platform }} release
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -97,7 +99,8 @@ jobs:
         run: |
           tag="$GITHUB_REF_NAME"
           base="Inkwell-${tag#v}"
-          files=("$base-windows-x64-setup.exe" "$base-windows-x64-portable.zip" "$base-linux-x64.deb" "$base-linux-x64.AppImage" "$base-macos-universal.dmg")
+          files=("$base-windows-x64-setup.exe" "$base-windows-x64-portable.zip" "$base-linux-x64.deb" "$base-linux-x64.AppImage" "$base-macos-universal.dmg" "$base-macos-universal.app.tar.gz")
+          python3 scripts/update-manifest.py "${tag#v}" release
           (cd release && sha256sum "${files[@]}" > SHA256SUMS.txt)
           if gh release view "$tag" --json isDraft --jq .isDraft > "$RUNNER_TEMP/inkwell-draft"; then
             if [[ "$(cat "$RUNNER_TEMP/inkwell-draft")" != true ]]; then
@@ -107,5 +110,5 @@ jobs:
           else
             gh release create "$tag" --verify-tag --draft --title "Inkwell ${tag#v}" --notes-file ".github/release-notes/$tag.md"
           fi
-          (cd release && gh release upload "$tag" --clobber "${files[@]}" SHA256SUMS.txt)
+          (cd release && gh release upload "$tag" --clobber "${files[@]}" SHA256SUMS.txt latest.json)
           gh release edit "$tag" --draft=false --latest

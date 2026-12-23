@@ -29,6 +29,7 @@ The release notes include signing information and download checksums. See the [c
 - Separate recent files and folders with configurable limits and removal controls.
 - Light and dark palettes, adjustable typography, focus and typewriter modes, and configurable shortcuts.
 - Ukrainian and English interface and offline spell checking.
+- Update notices with one-step installation. Portable copies link to the download page. The daily check can be turned off.
 - Optional autosave and a prompt before discarding unsaved work.
 
 The built-in **Welcome to Inkwell** document demonstrates the Markdown features.
@@ -39,7 +40,9 @@ Inkwell — десктопний редактор Markdown із живим пе�
 
 У **Файл → Налаштування** можна змінити мову, палітру, шрифт, гарячі клавіші та ліміти історії відкриття. Український і англійський словники працюють офлайн.
 
-Інсталятор для Windows пов'язує файли Markdown з Inkwell і додає в контекстне меню Провідника пункт **Відкрити в Inkwell**. Якщо для `.md` уже вибрано іншу програму, змініть її через **Відкрити за допомогою → Вибрати іншу програму**. [Завантажити Inkwell](https://github.com/kainpl/inkwell/releases/latest)
+Інсталятор для Windows пов'язує файли Markdown з Inkwell і додає в контекстне меню Провідника пункт **Відкрити в Inkwell**. Якщо для `.md` уже вибрано іншу програму, змініть її через **Відкрити за допомогою → Вибрати іншу програму**.
+
+Про нову версію Inkwell повідомить сам і встановить її після вашої згоди. Автоматичну перевірку можна вимкнути в **Файл → Налаштування → Оновлення**. [Завантажити Inkwell](https://github.com/kainpl/inkwell/releases/latest)
 
 ## Development
 

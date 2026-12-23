@@ -10,6 +10,7 @@ mod opened;
 mod recents;
 mod spelling;
 mod theme;
+mod updates;
 
 struct AppData(PathBuf);
 
@@ -29,11 +30,14 @@ fn main() {
             theme::set_shell_theme,
             recents::recent_history,
             recents::restore_recent_access,
-            opened::take_opened_files
+            opened::take_opened_files,
+            updates::is_portable,
+            updates::restart
         ])
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .register_asynchronous_uri_scheme_protocol("ink-image", |_, request, responder| {
             tauri::async_runtime::spawn_blocking(move || {
                 responder.respond(images::read(request.uri().path()))
@@ -81,6 +85,7 @@ fn main() {
                     .build(),
             )?;
             app.manage(AppData(data));
+            app.manage(updates::Portable(portable));
             recents::protect_storage(app.handle())?;
             window
                 .on_navigation(move |url| {

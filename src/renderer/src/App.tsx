@@ -6,6 +6,7 @@ import StatusBar from '@renderer/components/StatusBar'
 import Editor from '@renderer/components/Editor/Editor'
 import ConfirmUnsavedModal from '@renderer/components/ConfirmUnsavedModal'
 import ExternalChangeNotice from '@renderer/components/ExternalChangeNotice'
+import UpdateNotice from '@renderer/components/UpdateNotice'
 import DocumentTabs from '@renderer/components/DocumentTabs'
 
 import Preferences from './components/Preferences'
@@ -41,6 +42,7 @@ export default function App({ actions }: { actions: DesktopActions }): JSX.Eleme
   return (
     <div className="flex h-full w-full flex-col bg-paper">
       <TitleBar actions={actions} />
+      <UpdateNotice onUpdate={actions.update} />
       <ExternalChangeNotice />
       <div className="flex min-h-0 flex-1">
         <Sidebar />
@@ -68,7 +70,7 @@ export default function App({ actions }: { actions: DesktopActions }): JSX.Eleme
         </main>
       </div>
       <StatusBar />
-      {preferencesOpen && <Preferences />}
+      {preferencesOpen && <Preferences onUpdate={actions.update} />}
       <ConfirmUnsavedModal />
     </div>
   )

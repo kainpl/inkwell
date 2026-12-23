@@ -25,6 +25,7 @@ import { openSearchPanel } from '@codemirror/search'
 import { applyFormat } from '@renderer/components/Editor/formatCommands'
 import { useConfirm } from '@renderer/store/useConfirm'
 import { updateRecents } from '@renderer/lib/recents'
+import { downloadUpdate, finishUpdate, installUpdateChecks } from '@renderer/lib/updates'
 import type { DesktopActions, MenuAction } from './menu'
 import { installNativeMenu } from './nativeMenu'
 import { createOpenedFiles } from './openedFiles'
@@ -134,7 +135,14 @@ export async function installDesktopShell(): Promise<DesktopActions> {
     customFrame: navigator.platform.startsWith('Win'),
     run: (id) => guarded(callbacks[id]),
     closeWindow: () => guarded(() => win.close(), true),
-    recent: (kind, path) => guarded(() => openRecent(kind, path))
+    recent: (kind, path) => guarded(() => openRecent(kind, path)),
+    update: async () => {
+      if (!(await downloadUpdate())) return
+      // The prompt about unsaved edits would appear behind the settings.
+      store.showPreferences(false)
+      // During another command, the notice keeps the button to continue.
+      await guarded(finishUpdate)
+    }
   }
   await updateRecents().catch(reportFileError)
   if (!actions.customFrame) await installNativeMenu(actions, reportFileError)
@@ -199,6 +207,7 @@ export async function installDesktopShell(): Promise<DesktopActions> {
     void reportFileError(error)
   })
   installFileRefresh()
+  if (!import.meta.env.DEV) installUpdateChecks()
 
   await win.onCloseRequested(async (event) => {
     if (!useAppStore.getState().tabs.some((tab) => tab.doc.dirty)) return

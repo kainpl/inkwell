@@ -28,6 +28,16 @@ Tauri 2 створює нативне вікно й завантажує React �
 «Відкрити за допомогою» та очищення реєстру додає `src-tauri/windows/hooks.nsh`. Список
 розширень у цих файлах, `opened.rs` і `desktop/files.ts` має збігатися.
 
+### Оновлення
+
+`lib/updates.ts` раз на добу перевіряє `latest.json` останнього релізу через
+`tauri-plugin-updater`. Після згоди користувача пакет завантажується, а плагін перевіряє його
+підпис відкритим ключем із `tauri.conf.json`. Перед закриттям програми `guardAllUnsaved` питає
+про незбережені зміни. Portable-копії лише показують посилання на реліз.
+
+Підписані пакети створює збірка з `tauri.release.conf.json`. Файл `latest.json` записує
+`scripts/update-manifest.py`.
+
 ### Редагування
 1. CodeMirror `updateListener` на кожну зміну кличе `onChange(value)`.
 2. `setContent(value)` оновлює стор і ставить `dirty: true`.
