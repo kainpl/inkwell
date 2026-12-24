@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- New app icon. Markdown files that open in Inkwell have their own icon on Windows (installer edition) and macOS. On Windows, `.txt` files do too when Inkwell is their default app.
+
 ## [1.2.0] — 2026-12-23
 
 ### Added
