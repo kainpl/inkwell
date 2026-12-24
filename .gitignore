@@ -31,6 +31,9 @@ pnpm-debug.log*
 Thumbs.db
 Desktop.ini
 
+# Local files, including signing keys
+temp/
+
 # Local env / secrets
 .env
 .env.*

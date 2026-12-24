@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [1.2.1] — 2026-12-24
+
 ### Changed
 
 - New app icon. Markdown files that open in Inkwell have their own icon on Windows (installer edition) and macOS. On Windows, `.txt` files do too when Inkwell is their default app.
@@ -54,6 +56,7 @@ First public release.
 
 - Initial Electron prototype with CodeMirror live preview, document open and save, a folder sidebar, a document outline and focus mode.
 
+[1.2.1]: https://github.com/kainpl/inkwell/releases/tag/v1.2.1
 [1.2.0]: https://github.com/kainpl/inkwell/releases/tag/v1.2.0
 [1.1.0]: https://github.com/kainpl/inkwell/releases/tag/v1.1.0
 [1.0.0]: https://github.com/kainpl/inkwell/releases/tag/v1.0.0
