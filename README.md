@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="src-tauri/icons/128x128.png" width="80" height="80" alt="">
-  <h1>Inkwell</h1>
+  <img src="docs/readme-banner.png" alt="Inkwell: Markdown that reads like a document">
   <p>A desktop Markdown editor with live preview, source editing, and offline spell checking.</p>
   <a href="https://github.com/kainpl/inkwell/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/kainpl/inkwell?label=Download"></a>
   <a href="https://github.com/kainpl/inkwell/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/kainpl/inkwell/actions/workflows/ci.yml/badge.svg?branch=main"></a>

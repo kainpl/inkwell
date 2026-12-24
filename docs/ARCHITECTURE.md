@@ -26,7 +26,10 @@ Tauri 2 створює нативне вікно й завантажує React �
 
 Асоціації файлів описані в `tauri.conf.json`. Пункт контекстного меню Windows, записи
 «Відкрити за допомогою» та очищення реєстру додає `src-tauri/windows/hooks.nsh`. Список
-розширень у цих файлах, `opened.rs` і `desktop/files.ts` має збігатися.
+розширень у цих файлах, `Info.plist`, `opened.rs` і `desktop/files.ts` має збігатися.
+
+Tauri не задає окремі іконки для асоціацій. На Windows їх прописує `hooks.nsh`, а файли додає
+`tauri.windows.conf.json`. На macOS це роблять `Info.plist` і `tauri.macos.conf.json`.
 
 ### Оновлення
 

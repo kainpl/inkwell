@@ -86,8 +86,11 @@
   ; Plain text gets the menu item and an "Open with" entry, never a new default app.
   !insertmacro INKWELL_ADD_MENU "txt" "${INKWELL_TEXT}"
   WriteRegStr SHCTX "${INKWELL_CLASSES}\${INKWELL_TEXT}" "" "Text Document"
-  WriteRegStr SHCTX "${INKWELL_CLASSES}\${INKWELL_TEXT}\DefaultIcon" "" "$\"$INSTDIR\${MAINBINARYNAME}.exe$\",0"
+  WriteRegStr SHCTX "${INKWELL_CLASSES}\${INKWELL_TEXT}\DefaultIcon" "" "$\"$INSTDIR\icons\text.ico$\",0"
   WriteRegStr SHCTX "${INKWELL_CLASSES}\${INKWELL_TEXT}\shell\open\command" "" "$\"$INSTDIR\${MAINBINARYNAME}.exe$\" $\"%1$\""
+
+  ; Tauri sets the application icon for associated files.
+  WriteRegStr SHCTX "${INKWELL_CLASSES}\${INKWELL_MARKDOWN}\DefaultIcon" "" "$\"$INSTDIR\icons\markdown.ico$\",0"
 
   ; Show the standard "Open" instead of a second Inkwell item when it is the default app.
   DeleteRegValue SHCTX "${INKWELL_CLASSES}\${INKWELL_MARKDOWN}\shell\open" ""

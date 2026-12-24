@@ -1,0 +1,9 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "bundle": {
+    "resources": {
+      "icons/markdown.ico": "icons/markdown.ico",
+      "icons/text.ico": "icons/text.ico"
+    }
+  }
+}
